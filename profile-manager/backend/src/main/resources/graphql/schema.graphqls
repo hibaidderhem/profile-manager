@@ -1,0 +1,61 @@
+type Query {
+    users: [User!]!
+    user(id: ID!): User
+    me: User
+}
+
+type Mutation {
+    createUser(input: UserInput!): User!
+    updateUser(id: ID!, input: UserUpdateInput!): User!
+    setUserEnabled(id: ID!, enabled: Boolean!): User!
+    assignRoles(id: ID!, roles: [String!]!): User!
+    deleteUser(id: ID!): Boolean!
+}
+
+type User {
+    id: ID!
+    username: String!
+    email: String!
+    enabled: Boolean!
+    createdAt: String
+    roles: [Role!]!
+    profile: Profile
+}
+
+type Role {
+    id: ID!
+    name: String!
+    description: String
+    permissions: [Permission!]!
+}
+
+type Permission {
+    id: ID!
+    name: String!
+}
+
+type Profile {
+    id: ID!
+    firstName: String
+    lastName: String
+    phone: String
+    address: String
+    bio: String
+}
+
+input UserInput {
+    username: String!
+    email: String!
+    password: String!
+    roles: [String!]
+    firstName: String
+    lastName: String
+}
+
+input UserUpdateInput {
+    email: String
+    password: String
+    firstName: String
+    lastName: String
+    phone: String
+}

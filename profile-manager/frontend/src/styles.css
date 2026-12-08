@@ -1,0 +1,591 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap');
+
+/* =========================================
+   PROFILE MANAGER — MIDNIGHT SAPPHIRE
+   Sharp background image, no blur effects
+   Image: frontend/public/images/luxury-background.png
+========================================= */
+
+:root {
+  --ink: #142238;
+  --ink-soft: #243B5A;
+  --paper: #F5F3EE;
+  --card: #FFFFFF;
+  --line: #E3E0D8;
+  --text: #202B3C;
+  --muted: #758092;
+  --cobalt: #263C70;
+  --cobalt-dark: #1B2C55;
+  --amber: #B99A63;
+  --ok: #287A60;
+  --danger: #C05252;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--text);
+  font: 400 16px/1.5 "Instrument Sans", system-ui, sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: "Bricolage Grotesque", sans-serif;
+  margin: 0 0 .4rem;
+  line-height: 1.15;
+}
+
+h1 { font-size: 2rem; font-weight: 700; }
+h2 { font-size: 1.6rem; font-weight: 700; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+
+a { color: var(--cobalt); }
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   FORM CONTROLS
+========================================= */
+
+label, .label {
+  display: block;
+  font-size: .875rem;
+  font-weight: 500;
+  margin: 0 0 .9rem;
+  color: var(--ink-soft);
+}
+
+input:not([type="checkbox"]),
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: .3rem;
+  padding: .75rem .85rem;
+  font: inherit;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color .2s, box-shadow .2s;
+}
+
+input:not([type="checkbox"]):focus,
+textarea:focus {
+  border-color: var(--cobalt);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(38, 60, 112, .12);
+}
+
+button {
+  font: 600 .95rem "Instrument Sans", sans-serif;
+  padding: .75rem 1.2rem;
+  cursor: pointer;
+  color: #fff;
+  background: var(--cobalt);
+  border: 1px solid var(--cobalt);
+  border-radius: var(--radius);
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+
+button:hover {
+  background: var(--cobalt-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(20, 34, 56, .14);
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--cobalt);
+  border-color: var(--line);
+}
+
+button.ghost:hover { background: #F0EEE8; }
+
+button.danger {
+  background: transparent;
+  color: var(--danger);
+  border-color: #E7C5C5;
+}
+
+button.danger:hover { background: #FBEEEE; }
+
+button.small {
+  padding: .3rem .65rem;
+  font-size: .8rem;
+  margin-right: .3rem;
+}
+
+.error {
+  color: var(--danger);
+  font-weight: 500;
+  margin: 0 0 .9rem;
+}
+
+.success {
+  color: var(--ok);
+  font-weight: 500;
+  margin: 0 0 .9rem;
+}
+
+.hint, .muted, .sub {
+  color: var(--muted);
+  font-size: .9rem;
+  margin: .3rem 0;
+}
+
+.sub {
+  font-size: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0 1rem;
+}
+
+.center-note {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* =========================================
+   LOGIN PAGE
+========================================= */
+
+.login {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  background: var(--ink);
+}
+
+.login.single {
+  grid-template-columns: 1fr;
+  background:
+          url("/images/luxury-background.png") center / cover no-repeat;
+}
+
+.login-art {
+  position: relative;
+  overflow: hidden;
+  background:
+          url("/images/luxury-background.png") center / cover no-repeat;
+  color: #fff;
+  padding: 4rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.5rem;
+}
+
+.login-art h1 {
+  color: #fff;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  max-width: 14ch;
+  text-shadow: 0 3px 20px rgba(0, 0, 0, .35);
+}
+
+.matrix {
+  border-collapse: collapse;
+  max-width: 520px;
+  width: 100%;
+}
+
+.matrix th {
+  font-weight: 500;
+  font-size: .8rem;
+  color: #D0D7E2;
+  padding: .6rem .5rem;
+  text-align: center;
+}
+
+.matrix tbody th {
+  text-align: left;
+  color: #fff;
+  font-size: 1rem;
+  font-family: "Bricolage Grotesque", sans-serif;
+}
+
+.matrix tr { border-top: 1px solid rgba(255, 255, 255, .15); }
+.matrix td { text-align: center; font-size: 1.1rem; }
+.matrix td.on { color: #D5B77E; }
+.matrix td.off { color: #8290A4; }
+
+.login-form {
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.login-form form {
+  width: 100%;
+  max-width: 380px;
+}
+
+.login-form h2 {
+  margin-bottom: 1.4rem;
+  color: var(--ink);
+}
+
+.login-form button {
+  width: 100%;
+  margin-top: .4rem;
+}
+
+.login.single .login-form {
+  background: transparent;
+}
+
+.login.single .login-form form {
+  background: #FFFFFF;
+  padding: 2.2rem;
+  border: 1px solid rgba(185, 154, 99, .5);
+  border-radius: 16px;
+  max-width: 520px;
+  box-shadow: 0 22px 65px rgba(0, 0, 0, .25);
+}
+
+/* =========================================
+   SHARED APPLICATION LAYOUT
+   The image appears on every page rendered
+   inside .shell (Dashboard, Users, Profile...)
+========================================= */
+
+.shell {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  min-height: 100vh;
+  background-color: var(--paper);
+  background-image: url("/images/luxury-background.png");
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.side {
+  background: var(--ink);
+  color: #fff;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  border-right: 1px solid rgba(185, 154, 99, .25);
+}
+
+.brand {
+  color: #fff;
+  font: 700 1.4rem "Bricolage Grotesque", sans-serif;
+  padding: 0 .6rem;
+  letter-spacing: -.4px;
+}
+
+.side nav {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+}
+
+.side nav a {
+  color: #C4CDDA;
+  text-decoration: none;
+  padding: .7rem .8rem;
+  border-radius: 8px;
+  border-left: 3px solid transparent;
+  transition: background .2s, color .2s;
+}
+
+.side nav a:hover {
+  background: var(--ink-soft);
+  color: #fff;
+}
+
+.side nav a.active {
+  color: #fff;
+  background: var(--ink-soft);
+  border-left-color: var(--amber);
+}
+
+.who {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  padding: 0 .6rem;
+  font-size: .9rem;
+}
+
+.who span {
+  color: #AAB9CE;
+  font-size: .8rem;
+  margin-bottom: .6rem;
+}
+
+.who .ghost {
+  color: #fff;
+  border-color: #50627A;
+}
+
+.main {
+  padding: 2.2rem clamp(1rem, 4vw, 3rem);
+  max-width: 1100px;
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+/* =========================================
+   CONTENT PANELS
+   Midnight sapphire glass-style cards
+   (translucent, but intentionally NOT blurred)
+========================================= */
+
+.panel {
+  background: rgba(16, 29, 49, .90);
+  color: #F4F0E8;
+  border: 1px solid rgba(207, 178, 126, .38);
+  border-radius: 14px;
+  padding: 1.4rem;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 14px 34px rgba(5, 12, 24, .24);
+}
+
+.panel h1,
+.panel h2,
+.panel h3,
+.panel strong {
+  color: #F7EAD0;
+}
+
+.panel p,
+.panel label,
+.panel .label {
+  color: #D5DCE6;
+}
+
+.panel .muted,
+.panel .hint,
+.panel .sub {
+  color: #AAB8CA;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.cards .panel { margin: 0; }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-bottom: .6rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: .2rem .65rem;
+  font-size: .8rem;
+  border: 1px solid rgba(207, 178, 126, .32);
+  border-radius: 99px;
+  background: rgba(24, 43, 69, .92);
+  color: #E9E2D5;
+  margin: 0;
+}
+
+.chip.role {
+  background: rgba(185, 154, 99, .18);
+  color: #E9CC97;
+  border-color: rgba(207, 178, 126, .55);
+}
+
+.chip.pick {
+  cursor: pointer;
+  font-size: .85rem;
+  padding: .3rem .75rem;
+  color: #E9E2D5;
+}
+
+.chip.pick input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chip.pick.active {
+  background: rgba(185, 154, 99, .24);
+  border-color: var(--amber);
+  color: #FFE6B8;
+  font-weight: 600;
+}
+
+.chip.pick:focus-within {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   TABLES
+========================================= */
+
+.table-wrap {
+  overflow-x: auto;
+  background: rgba(16, 29, 49, .92);
+  color: #F4F0E8;
+  border: 1px solid rgba(207, 178, 126, .38);
+  border-radius: 14px;
+  box-shadow: 0 14px 34px rgba(5, 12, 24, .22);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  text-align: left;
+  font-size: .85rem;
+  color: #E6C995;
+  font-weight: 600;
+  padding: .9rem 1rem;
+  background: rgba(185, 154, 99, .10);
+  border-bottom: 1px solid rgba(207, 178, 126, .30);
+}
+
+.table td {
+  padding: .9rem 1rem;
+  color: #E3E8EF;
+  border-bottom: 1px solid rgba(218, 226, 237, .12);
+  vertical-align: top;
+}
+
+.table tbody tr:hover {
+  background: rgba(255, 255, 255, .045);
+}
+
+.table tr:last-child td { border-bottom: 0; }
+
+.panel a,
+.table-wrap a {
+  color: #E6C995;
+}
+
+.panel input:not([type="checkbox"]),
+.panel textarea {
+  background: rgba(247, 245, 239, .97);
+  color: #202B3C;
+  border-color: rgba(207, 178, 126, .45);
+}
+
+.actions {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.dot::before {
+  content: "";
+  display: inline-block;
+  width: .6rem;
+  height: .6rem;
+  border-radius: 50%;
+  margin-right: .4rem;
+  background: var(--muted);
+}
+
+.dot.on::before { background: var(--ok); }
+.dot.off::before { background: var(--danger); }
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 820px) {
+  .login { grid-template-columns: 1fr; }
+
+  .login-art {
+    padding: 2rem 1.5rem;
+    min-height: 300px;
+    background-position: center;
+  }
+
+  .login-form { padding: 2rem 1.2rem; }
+
+  .shell {
+    grid-template-columns: 1fr;
+    background-attachment: scroll;
+  }
+
+  .side {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .side nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .who { margin-top: 0; }
+  .head { flex-wrap: wrap; }
+}
+
+@media (max-width: 480px) {
+  .login.single .login-form form { padding: 1.5rem; }
+  .main { padding: 1.4rem 1rem; }
+
+  .side {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .side nav { flex-direction: column; }
+  .who { margin-top: 1rem; }
+  .actions { white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

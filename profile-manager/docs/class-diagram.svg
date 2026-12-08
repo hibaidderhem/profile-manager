@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" font-family="Arial, Helvetica, sans-serif" font-size="14">
+  <rect width="920" height="470" fill="#ffffff"/>
+  <text x="460" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#0e1b2c">Class diagram - profiles management and rights</text>
+
+  <!-- Profile -->
+  <rect x="30" y="70" width="230" height="170" fill="#f6f8fb" stroke="#0e1b2c" stroke-width="1.5"/>
+  <rect x="30" y="70" width="230" height="30" fill="#0e1b2c"/>
+  <text x="145" y="91" text-anchor="middle" fill="#fff" font-weight="bold">Profile</text>
+  <text x="42" y="124">- id : Long</text>
+  <text x="42" y="146">- firstName : String</text>
+  <text x="42" y="168">- lastName : String</text>
+  <text x="42" y="190">- phone : String</text>
+  <text x="42" y="212">- address : String</text>
+  <text x="42" y="234">- bio : String</text>
+
+  <!-- AppUser -->
+  <rect x="350" y="70" width="230" height="170" fill="#f6f8fb" stroke="#0e1b2c" stroke-width="1.5"/>
+  <rect x="350" y="70" width="230" height="30" fill="#0e1b2c"/>
+  <text x="465" y="91" text-anchor="middle" fill="#fff" font-weight="bold">AppUser</text>
+  <text x="362" y="124">- id : Long</text>
+  <text x="362" y="146">- username : String {unique}</text>
+  <text x="362" y="168">- email : String {unique}</text>
+  <text x="362" y="190">- password : String (BCrypt)</text>
+  <text x="362" y="212">- enabled : boolean</text>
+  <text x="362" y="234">- createdAt : LocalDateTime</text>
+
+  <!-- Role -->
+  <rect x="350" y="320" width="230" height="110" fill="#f6f8fb" stroke="#0e1b2c" stroke-width="1.5"/>
+  <rect x="350" y="320" width="230" height="30" fill="#0e1b2c"/>
+  <text x="465" y="341" text-anchor="middle" fill="#fff" font-weight="bold">Role</text>
+  <text x="362" y="374">- id : Long</text>
+  <text x="362" y="396">- name : String {unique}</text>
+  <text x="362" y="418">- description : String</text>
+
+  <!-- Permission -->
+  <rect x="680" y="320" width="220" height="110" fill="#f6f8fb" stroke="#0e1b2c" stroke-width="1.5"/>
+  <rect x="680" y="320" width="220" height="30" fill="#0e1b2c"/>
+  <text x="790" y="341" text-anchor="middle" fill="#fff" font-weight="bold">Permission</text>
+  <text x="692" y="374">- id : Long</text>
+  <text x="692" y="396">- name : String {unique}</text>
+
+  <!-- relations -->
+  <g stroke="#2d4bff" stroke-width="2" fill="none">
+    <line x1="260" y1="155" x2="350" y2="155"/>
+    <line x1="465" y1="240" x2="465" y2="320"/>
+    <line x1="580" y1="375" x2="680" y2="375"/>
+  </g>
+  <g font-size="13" fill="#16243a">
+    <text x="268" y="146">1</text><text x="332" y="146">1</text>
+    <text x="305" y="180" text-anchor="middle" font-style="italic">profile</text>
+
+    <text x="474" y="262">*</text><text x="474" y="312">*</text>
+    <text x="480" y="290" font-style="italic">roles (user_roles)</text>
+
+    <text x="588" y="366">*</text><text x="664" y="366">*</text>
+    <text x="630" y="396" text-anchor="middle" font-style="italic">permissions</text>
+  </g>
+</svg>
